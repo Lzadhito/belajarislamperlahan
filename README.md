@@ -2,15 +2,14 @@
 
 PWA kelas matn pekanan: setoran bacaan Al-'Aqidah Al-Wasithiyyah, koreksi ustadz, buku koreksi, dan latihan harian. Dipisahkan dari [Nafahat](https://github.com/Lzadhito/nafahat). Rencana dan spesifikasi per fase ada di `openspec/changes/`.
 
-Teknologi: Solid 2 + daisyUI 5 (Tailwind 4, Vite 8), Cloudflare Worker + D1 (paket gratis), Vitest, pnpm.
+Teknologi: Solid 2 + daisyUI 5 (Tailwind 4, Vite 8), Cloudflare Worker + D1 (paket gratis), Vitest, Bun. Seluruhnya dirender di browser (CSR, tanpa SSR).
 
 ## Menjalankan di komputer
 
 ```sh
-corepack enable          # sekali, supaya pnpm sesuai packageManager
-pnpm install
-pnpm wrangler d1 migrations apply UTAMA --local
-pnpm wrangler d1 migrations apply AUDIO --local
+bun install                   # Bun ≥ 1.4 dan Node ≥ 22 (dipakai Wrangler, Vitest, dan skrip)
+bunx wrangler d1 migrations apply UTAMA --local
+bunx wrangler d1 migrations apply AUDIO --local
 ```
 
 Buat admin pertama (tautan pribadi dicetak; sidiknya masuk database lokal):
@@ -22,17 +21,17 @@ node scripts/buat-admin.mjs http://localhost:8787 "Nama Anda"   # jalankan perin
 Lalu:
 
 ```sh
-pnpm preview             # build + wrangler dev di http://localhost:8787
+bun run preview             # build + wrangler dev di http://localhost:8787
 ```
 
-`pnpm dev` (Vite, http://localhost:5173) meneruskan `/api` ke `wrangler dev` di port 8787, jadi jalankan keduanya bila ingin hot reload.
+`bun run dev` (Vite, http://localhost:5173) meneruskan `/api` ke `wrangler dev` di port 8787, jadi jalankan keduanya bila ingin hot reload.
 
 ## Data contoh untuk demo (hanya lokal)
 
 ```sh
-pnpm isi-demo --ulang            # hapus database lokal, isi data contoh, cetak tautan pribadi
-pnpm isi-demo --ulang --turath   # sama, ditambah hlm. 62–63 Al-Wasithiyyah dari turath.io (impor biasa)
-pnpm preview                     # lalu buka tautan yang dicetak (juga tersimpan di demo-tautan.txt)
+bun run isi-demo --ulang            # hapus database lokal, isi data contoh, cetak tautan pribadi
+bun run isi-demo --ulang --turath   # sama, ditambah hlm. 62–63 Al-Wasithiyyah dari turath.io (impor biasa)
+bun run preview                     # lalu buka tautan yang dicetak (juga tersimpan di demo-tautan.txt)
 ```
 
 Skrip `scripts/isi-demo.mjs` menjalankan `wrangler dev --local` sendiri, mengisi lewat API aplikasi, lalu berhenti. Ia **hanya** menyentuh `.wrangler/state` (semua perintah memakai `--local`); `--remote` ditolak. Tanpa `--ulang` ia menolak jalan bila database lokal sudah berisi orang.
@@ -44,10 +43,11 @@ Teks "Kitab Contoh" adalah **pengganti**, bukan matn: tiap kata satu huruf diula
 ## Menguji
 
 ```sh
-pnpm test                          # uji unit (pencocokan, penyimpanan) + uji Worker (API, hak akses, putus sinyal)
-pnpm build && pnpm test:e2e        # rekam di layar Setor (cara A dan B): jeda, latar belakang, muat ulang, putus sinyal; ustadz memutar
-pnpm build && pnpm test:alur        # alur penuh di Chromium: admin → ustadz menugaskan → setor → koreksi ketuk kata → kartu → latihan
-pnpm test:e2e -- --menit 10        # ditambah rekaman 10 menit cara A dan B (±12 menit)
+# Selalu `bun run test`; `bun test` menjalankan penguji bawaan Bun, bukan Vitest.
+bun run test                          # uji unit (pencocokan, penyimpanan) + uji Worker (API, hak akses, putus sinyal)
+bun run build && bun run test:e2e        # rekam di layar Setor (cara A dan B): jeda, latar belakang, muat ulang, putus sinyal; ustadz memutar
+bun run build && bun run test:alur        # alur penuh di Chromium: admin → ustadz menugaskan → setor → koreksi ketuk kata → kartu → latihan
+bun run test:e2e --menit 10        # ditambah rekaman 10 menit cara A dan B (±12 menit)
 ```
 
 Uji e2e menghapus database lokal lalu mengisinya dengan tiga orang contoh (sesi `sesi-dito`, `sesi-ustadz`, `sesi-lain`). Butuh `ffmpeg`/`ffprobe` dan Playwright (dipakai dari instalasi global bila tidak ada di proyek).
@@ -55,7 +55,7 @@ Uji e2e menghapus database lokal lalu mengisinya dengan tiga orang contoh (sesi 
 ## Pencocokan ayat (gerbang fase 0 b)
 
 ```sh
-pnpm cocokkan -- --kunci data/matn/kunci-uji-62-63.json
+bun run cocokkan --kunci data/matn/kunci-uji-62-63.json
 ```
 
 Mengambil hlm. cetak 62–63 dari turath.io (buku 22665, `?page=9` dan `?page=10`), memasangkan kata di dalam ﴿ ﴾ dengan Tanzil simple lewat rujukan surah:ayat, lalu menulis laporan berdampingan ke `laporan/`. Teks turath disimpan di `data/matn/cache/` dan laporan di `laporan/`; keduanya **tidak di-commit**. Opsi: `--buku`, `--halaman 9,10`, `--segarkan` (ambil ulang dari turath.io).
@@ -69,8 +69,8 @@ Harakat halaman setoran terbuka untuk murid hanya sesudah setorannya terkirim (`
 ## Mengisi matn Al-Wasithiyyah
 
 ```sh
-pnpm isi-matn --local              # seluruh kitab ke database lokal; --remote dipakai workflow pemasangan
-pnpm isi-matn --catat              # tulis ulang data/matn/al-wasithiyyah.json setelah teks diperiksa ulang
+bun run isi-matn --local              # seluruh kitab ke database lokal; --remote dipakai workflow pemasangan
+bun run isi-matn --catat              # tulis ulang data/matn/al-wasithiyyah.json setelah teks diperiksa ulang
 ```
 
 Mengambil 72 halaman web turath.io (buku 22665) dan mengisi 57 halaman setoran berstatus siap (hlm. cetak 53–134). Kalimat yang terpotong pergantian halaman digabung (mis. 62–63); enam halaman yang hanya berisi daftar isi bab dilewati. Repo hanya menyimpan **sidik** tiap halaman, bukan teksnya: bila teks sumber berubah, skrip berhenti tanpa menulis. Halaman yang sudah ada di database tidak disentuh, jadi aman diulang.

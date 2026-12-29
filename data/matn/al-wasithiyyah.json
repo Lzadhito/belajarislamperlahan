@@ -1,5 +1,5 @@
 {
-  "_catatan": "Sidik tiap halaman setoran yang sudah diperiksa; bukan teksnya. Ditulis oleh: pnpm isi-matn --catat",
+  "_catatan": "Sidik tiap halaman setoran yang sudah diperiksa; bukan teksnya. Ditulis oleh: bun run isi-matn --catat",
   "buku": "22665",
   "dilewati": [55,87,93,103,111,125],
   "halaman": [

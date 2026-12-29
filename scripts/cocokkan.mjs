@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Pencocokan kata ayat satu rentang halaman matn turath.io dengan Tanzil simple.
-// Pemakaian: pnpm cocokkan [--buku 22665] [--halaman 9,10] [--kunci data/matn/kunci-uji-62-63.json] [--segarkan]
+// Pemakaian: bun run cocokkan [--buku 22665] [--halaman 9,10] [--kunci data/matn/kunci-uji-62-63.json] [--segarkan]
 // Teks turath disimpan di data/matn/cache/ (tidak di-commit). Laporan ditulis ke laporan/ (tidak di-commit).
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -30,7 +30,7 @@ const berhenti = (pesan) => { console.error(`Berhenti: ${pesan}\nTidak ada kata 
 // Mushaf
 const require = createRequire(import.meta.url)
 let jalurMushaf
-try { jalurMushaf = require.resolve('ar.tanzil.quran-simple.txt/content.json') } catch { berhenti('berkas mushaf Tanzil simple tidak terpasang (pnpm install).') }
+try { jalurMushaf = require.resolve('ar.tanzil.quran-simple.txt/content.json') } catch { berhenti('berkas mushaf Tanzil simple tidak terpasang (bun install).') }
 const bytesMushaf = readFileSync(jalurMushaf)
 const metaMushaf = JSON.parse(readFileSync(join(dirname(jalurMushaf), 'metadata.json'), 'utf8'))
 const sidikTercatat = JSON.parse(readFileSync(join(akar, 'data/quran/tanzil-simple.json'), 'utf8')).sha256

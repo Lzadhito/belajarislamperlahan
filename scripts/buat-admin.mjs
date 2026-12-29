@@ -13,4 +13,4 @@ const q = (s) => `'${String(s).replace(/'/g, "''")}'`
 const sql = `INSERT INTO orang (id, nama, peran, zona) VALUES (${q(id)}, ${q(nama)}, 'peserta,admin', ${q(zona)}); INSERT INTO tautan (sha256, orang_id) VALUES (${q(sidik)}, ${q(id)});`
 console.log(`Tautan pribadi ${nama} (rahasia):\n  ${alamat.replace(/\/$/, '')}/#t=${token}\n`)
 console.log('Jalankan (tambahkan --local untuk komputer sendiri):')
-console.log(`  pnpm wrangler d1 execute UTAMA --remote --command ${JSON.stringify(sql)}`)
+console.log(`  bunx wrangler d1 execute UTAMA --remote --command ${JSON.stringify(sql)}`)
