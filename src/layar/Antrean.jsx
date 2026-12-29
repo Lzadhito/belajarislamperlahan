@@ -32,7 +32,7 @@ export default function Antrean() {
       <h2 class="text-lg font-bold">{t('Setoran masuk')}</h2>
       <Show when={pesan()}><div role="alert" class="alert alert-error text-sm">{pesan()}</div></Show>
       <Show when={menunggu().length}>
-        <div id="persetujuan" class="card scroll-mt-3 border-warning bg-base-100"><div class="card-body gap-2 p-3 text-sm">
+        <div id="persetujuan" class="card scroll-mt-3 border-2 border-secondary bg-base-100"><div class="card-body gap-2 p-3 text-sm">
           <b>{t('Bentuk benar menunggu persetujuan')}</b>
           <For each={menunggu()}>{(k) => (
             <div class="space-y-1 border-t border-base-200 pt-2">

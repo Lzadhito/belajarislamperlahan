@@ -37,7 +37,7 @@ export default function Setor() {
   const bisaCek = () => tugas()?.status !== 'belum-setor' && cek()?.bisa_dicek
   const bolehRekam = () => ['belum-setor', 'sudah-setor'].includes(tugas()?.status)
   return (
-    <div class="space-y-3 pb-56">
+    <div class="space-y-3 pb-72">
       <Show when={galat()}><div role="alert" class="alert alert-error text-sm">{galat()}</div></Show>
       <Show when={kosong()}><div class="card bg-base-200"><div class="card-body p-4 text-sm">{t('Belum ada halaman untukmu. Ustadz menetapkan halaman setiap Kamis; kamu akan mendapat pemberitahuan.')}</div></div></Show>
       <Show when={tugas()}>{(tg) => (
@@ -62,8 +62,8 @@ export default function Setor() {
             </div>
           )}</Show>
           <Show when={bolehRekam()}>
-            <div class="fixed inset-x-0 bottom-0 z-10 pb-[max(.5rem,env(safe-area-inset-bottom))] border-t border-base-300 bg-base-100 p-2">
-              <div class="mx-auto max-w-xl">
+            <div class="bukit fixed inset-x-0 bottom-0 z-10 mx-auto max-w-xl px-6 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+              <div>
                 <Perekam tujuan={`setor:${tg().id}`} setelahUnggah={async (rekamanId) => { await api('/api/setoran', { method: 'POST', body: { penugasan_id: tg().id, rekaman_id: rekamanId } }) }} diKirim={muat} />
               </div>
             </div>
