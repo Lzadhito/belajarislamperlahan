@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Uji ketahanan rekaman di layar Setor: Chromium headless dengan mikrofon palsu, melawan `wrangler dev` lokal.
 // Cara A (MediaRecorder) adalah cadangan untuk browser tanpa AudioWorklet, jadi diuji dengan mematikan AudioWorklet.
-// Pemakaian: pnpm build && node scripts/e2e.mjs [--detik 20] [--menit 0] [--alamat http://localhost:8787]
+// Pemakaian: bun run build && node scripts/e2e.mjs [--detik 20] [--menit 0] [--alamat http://localhost:8787]
 //   --detik : lama tiap potong rekaman di alur gangguan (default 12; minimal 6 karena segmen baru tersimpan tiap 5 detik)
 //   --menit : bila > 0, juga merekam cara A dan B tanpa jeda selama sekian menit dan memeriksa durasinya
 import { execFileSync, spawn } from 'node:child_process'
@@ -27,7 +27,7 @@ execFileSync('ffmpeg', ['-loglevel', 'error', '-f', 'lavfi', '-i', 'sine=frequen
 
 // Database lokal: migrasi + orang contoh (sesi "sesi-<id>", tautan "tautan-<id>") hanya untuk uji lokal.
 const sidik = (t) => createHash('sha256').update(t).digest('hex')
-const wr = (...args) => execFileSync('pnpm', ['wrangler', ...args], { stdio: 'pipe', env: { ...process.env, WRANGLER_SEND_METRICS: 'false' } })
+const wr = (...args) => execFileSync('bunx', ['wrangler', ...args], { stdio: 'pipe', env: { ...process.env, WRANGLER_SEND_METRICS: 'false' } })
 if (!o.alamat) {
   rmSync('.wrangler/state', { recursive: true, force: true }) // mulai dari basis data bersih
   wr('d1', 'migrations', 'apply', 'UTAMA', '--local'); wr('d1', 'migrations', 'apply', 'AUDIO', '--local')
@@ -40,7 +40,7 @@ let server
 let ALAMAT = o.alamat
 if (!ALAMAT) {
   ALAMAT = 'http://localhost:8787'
-  server = spawn('pnpm', ['wrangler', 'dev', '--port', '8787', '--local'], { stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, WRANGLER_SEND_METRICS: 'false' } })
+  server = spawn('bunx', ['wrangler', 'dev', '--port', '8787', '--local'], { stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, WRANGLER_SEND_METRICS: 'false' } })
   for (let i = 0; i < 60; i++) { try { if ((await fetch(ALAMAT + '/api/sehat')).ok) break } catch {} await tidur(500) }
 }
 const apiDengan = (t) => (p) => fetch(ALAMAT + p, { headers: { authorization: `Bearer ${t}` } })

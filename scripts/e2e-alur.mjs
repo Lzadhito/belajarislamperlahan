@@ -2,7 +2,7 @@
 // Uji alur ujung-ke-ujung di Chromium headless (layar 390 px) melawan `wrangler dev` lokal:
 // admin menyiapkan halaman -> ustadz menugaskan -> peserta setor -> ustadz mengoreksi dengan ketuk kata
 // -> peserta membuka koreksi, menyusun bentuk benar -> ustadz menyetujui -> latihan harian.
-// Pemakaian: pnpm build && node scripts/e2e-alur.mjs [--alamat http://localhost:8787]
+// Pemakaian: bun run build && node scripts/e2e-alur.mjs [--alamat http://localhost:8787]
 // Teks Arab di halaman uji disusun dari berkas Tanzil (bukan dari ingatan).
 import { execFileSync, spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
@@ -29,7 +29,7 @@ const angka = (n) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d])
 const wav = join(tmp, 'suara.wav')
 execFileSync('ffmpeg', ['-loglevel', 'error', '-f', 'lavfi', '-i', 'sine=frequency=220:sample_rate=48000,volume=0.5', '-t', '60', '-ac', '1', wav])
 
-const wr = (...args) => execFileSync('pnpm', ['wrangler', ...args], { stdio: 'pipe', env: { ...process.env, WRANGLER_SEND_METRICS: 'false' } })
+const wr = (...args) => execFileSync('bunx', ['wrangler', ...args], { stdio: 'pipe', env: { ...process.env, WRANGLER_SEND_METRICS: 'false' } })
 let server
 let ALAMAT = o.alamat
 if (!ALAMAT) {
@@ -38,7 +38,7 @@ if (!ALAMAT) {
   const orang = [['dito', 'Dito', 'peserta,admin'], ['ustadz', 'Ustadz', 'ustadz'], ['lain', 'Lain', 'peserta']]
   wr('d1', 'execute', 'UTAMA', '--local', '--command', orang.map(([id, nama, peran]) => `INSERT OR IGNORE INTO orang (id, nama, peran) VALUES ('${id}', '${nama}', '${peran}'); INSERT OR IGNORE INTO sesi (sha256, orang_id) VALUES ('${sidik('sesi-' + id)}', '${id}'); INSERT OR IGNORE INTO tautan (sha256, orang_id) VALUES ('${sidik('tautan-' + id)}', '${id}');`).join(' '))
   ALAMAT = 'http://localhost:8787'
-  server = spawn('pnpm', ['wrangler', 'dev', '--port', '8787', '--local'], { stdio: 'ignore', env: { ...process.env, WRANGLER_SEND_METRICS: 'false' } })
+  server = spawn('bunx', ['wrangler', 'dev', '--port', '8787', '--local'], { stdio: 'ignore', env: { ...process.env, WRANGLER_SEND_METRICS: 'false' } })
   for (let i = 0; i < 60; i++) { try { if ((await fetch(ALAMAT + '/api/sehat')).ok) break } catch {} await tidur(500) }
 }
 const api = (siapa) => async (path, init = {}) => {

@@ -2,7 +2,7 @@
 // Mengisi database LOKAL dengan data contoh supaya setiap layar punya isi untuk demo.
 // Tidak pernah menyentuh database Cloudflare: semua perintah wrangler memakai --local, dan --remote ditolak.
 //
-// Pemakaian: pnpm isi-demo [--ulang] [--turath] [--alamat http://localhost:8787] [--port 8787]
+// Pemakaian: bun run isi-demo [--ulang] [--turath] [--alamat http://localhost:8787] [--port 8787]
 //   --ulang    hapus database lokal lebih dulu (wajib bila database lokal sudah berisi orang)
 //   --turath   tambahkan hlm. cetak 62–63 Al-Wasithiyyah dari turath.io (buku 22665) lewat jalur impor biasa
 //   --alamat   alamat yang dipakai di tautan pribadi yang dicetak (bawaan http://localhost:8787)
@@ -65,9 +65,9 @@ const acak = () => ((benih = (benih * 1103515245 + 12345) % 2147483648) / 214748
 
 /** wrangler d1 khusus lokal. --local selalu ditulis di sini, tidak pernah dari argumen. */
 function d1(perintah, db, ...args) {
-  return execFileSync('pnpm', ['wrangler', 'd1', ...perintah.split(' '), db, ...args, '--local'], { stdio: 'pipe', env: ENV }).toString()
+  return execFileSync('bunx', ['wrangler', 'd1', ...perintah.split(' '), db, ...args, '--local'], { stdio: 'pipe', env: ENV }).toString()
 }
-const d1Json = (sql) => JSON.parse(execFileSync('pnpm', ['--silent', 'wrangler', 'd1', 'execute', 'UTAMA', '--local', '--json', '--command', sql], { stdio: 'pipe', env: ENV }).toString())
+const d1Json = (sql) => JSON.parse(execFileSync('bunx', ['wrangler', 'd1', 'execute', 'UTAMA', '--local', '--json', '--command', sql], { stdio: 'pipe', env: ENV }).toString())
 
 // ---- 1. Database lokal
 if (o.ulang) {
@@ -81,7 +81,7 @@ if (sudahAda > 0) {
   console.error(`Berhenti: database lokal sudah berisi ${sudahAda} orang. Jalankan dengan --ulang untuk menghapus dan mengisi ulang.`)
   process.exit(1)
 }
-if (!existsSync('dist/index.html')) { console.log('Membangun aplikasi (dist/ belum ada)…'); execFileSync('pnpm', ['build'], { stdio: 'inherit', env: ENV }) }
+if (!existsSync('dist/index.html')) { console.log('Membangun aplikasi (dist/ belum ada)…'); execFileSync('bun', ['run', 'build'], { stdio: 'inherit', env: ENV }) }
 
 // Admin pertama: sama seperti buat-admin.mjs, tetapi ke database lokal.
 const ADMIN = { id: idAcak('o'), nama: 'Admin Contoh', token: randomBytes(24).toString('base64url') }
@@ -90,7 +90,7 @@ d1('execute', 'UTAMA', '--command', `INSERT INTO orang (id, nama, peran, zona) V
 // ---- 2. Server lokal
 const BASIS = `http://localhost:${o.port}`
 console.log(`Menjalankan wrangler dev --local di ${BASIS}…`)
-const server = spawn('pnpm', ['wrangler', 'dev', '--local', '--port', o.port, '--test-scheduled'], { stdio: 'ignore', env: ENV, detached: true })
+const server = spawn('bunx', ['wrangler', 'dev', '--local', '--port', o.port, '--test-scheduled'], { stdio: 'ignore', env: ENV, detached: true })
 const hentikan = () => { try { process.kill(-server.pid, 'SIGTERM') } catch {} }
 process.on('exit', hentikan)
 process.on('SIGINT', () => { hentikan(); process.exit(130) })
@@ -379,7 +379,7 @@ try {
   console.log('\n' + baris.slice(3).join('\n'))
   console.log(`\nTautan juga disimpan di demo-tautan.txt (tidak di-commit).`)
   console.log('Isi pekan ini: Ahmad belum setor · Fatimah menunggu koreksi · Yusuf sedang dikoreksi · Maryam koreksi baru · Hasan sudah membuka.')
-  console.log('Lanjutkan dengan: pnpm preview   (lalu buka salah satu tautan di atas)')
+  console.log('Lanjutkan dengan: bun run preview   (lalu buka salah satu tautan di atas)')
 } catch (e) {
   console.error('\nGagal mengisi data contoh:', e.message)
   process.exitCode = 1

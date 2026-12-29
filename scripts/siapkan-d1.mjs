@@ -9,7 +9,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 const berkas = new URL('../wrangler.jsonc', import.meta.url)
 // wrangler.jsonc boleh berkomentar (baris //), sedangkan JSON.parse tidak.
 const konfig = JSON.parse(readFileSync(berkas, 'utf8').replace(/^\s*\/\/.*$/gm, ''))
-const wrangler = (...a) => execFileSync('pnpm', ['exec', 'wrangler', ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })
+const wrangler = (...a) => execFileSync('bunx', ['wrangler', ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })
 
 function cariId(nama) {
   const keluaran = wrangler('d1', 'list', '--json')

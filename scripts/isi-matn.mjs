@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Mengisi database dengan seluruh matn Al-Wasithiyyah dari turath.io (buku 22665), langsung berstatus siap.
 //
-// Pemakaian: pnpm isi-matn --local | --remote [--cache folder]
-//            pnpm isi-matn --catat [--cache folder]     (menulis ulang data/matn/al-wasithiyyah.json)
+// Pemakaian: bun run isi-matn --local | --remote [--cache folder]
+//            bun run isi-matn --catat [--cache folder]     (menulis ulang data/matn/al-wasithiyyah.json)
 //
 // - Teks tidak disimpan di repo. Yang di-commit hanya sidik (SHA-256) tiap halaman yang sudah diperiksa; bila teks
 //   dari turath.io atau hasil pencocokannya berubah, skrip berhenti tanpa menulis apa pun.
@@ -62,7 +62,7 @@ async function siapkan() {
 if (o.catat) {
   const { halaman, dilewati } = await siapkan()
   writeFileSync(BERKAS, `{
-  "_catatan": "Sidik tiap halaman setoran yang sudah diperiksa; bukan teksnya. Ditulis oleh: pnpm isi-matn --catat",
+  "_catatan": "Sidik tiap halaman setoran yang sudah diperiksa; bukan teksnya. Ditulis oleh: bun run isi-matn --catat",
   "buku": "${KITAB.buku}",
   "dilewati": ${JSON.stringify(dilewati)},
   "halaman": [
@@ -76,7 +76,7 @@ ${halaman.map((h) => '    ' + JSON.stringify({ cetak: h.cetak, web: h.web, kata:
 }
 
 const tujuan = o.remote ? '--remote' : '--local'
-const d1 = (...a) => execFileSync('pnpm', ['--silent', 'exec', 'wrangler', 'd1', 'execute', 'UTAMA', tujuan, ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'], maxBuffer: 64 << 20 })
+const d1 = (...a) => execFileSync('bunx', ['wrangler', 'd1', 'execute', 'UTAMA', tujuan, ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'], maxBuffer: 64 << 20 })
 const baca = (sql) => { const t = d1('--json', '--command', sql); return JSON.parse(t.slice(t.indexOf('[')))[0].results }
 
 const catatan = JSON.parse(readFileSync(BERKAS, 'utf8'))

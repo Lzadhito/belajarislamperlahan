@@ -45,22 +45,21 @@ jobs:
       - uses: actions/checkout@v4
         if: steps.cek.outputs.siap == '1'
 
-      - uses: pnpm/action-setup@v4
+      - uses: oven-sh/setup-bun@v2
         if: steps.cek.outputs.siap == '1'
 
       - uses: actions/setup-node@v4
         if: steps.cek.outputs.siap == '1'
         with:
           node-version: 22
-          cache: pnpm
 
       - name: Pasang dependensi
         if: steps.cek.outputs.siap == '1'
-        run: pnpm install --frozen-lockfile
+        run: bun install --frozen-lockfile
 
       - name: Uji
         if: steps.cek.outputs.siap == '1'
-        run: pnpm test
+        run: bun run test
 
       - name: Siapkan database D1
         if: steps.cek.outputs.siap == '1'
@@ -69,12 +68,12 @@ jobs:
       - name: Migrasi database
         if: steps.cek.outputs.siap == '1'
         run: |
-          pnpm exec wrangler d1 migrations apply UTAMA --remote
-          pnpm exec wrangler d1 migrations apply AUDIO --remote
+          bunx wrangler d1 migrations apply UTAMA --remote
+          bunx wrangler d1 migrations apply AUDIO --remote
 
       - name: Build
         if: steps.cek.outputs.siap == '1'
-        run: pnpm build
+        run: bun run build
 
       - name: Deploy Worker
         if: steps.cek.outputs.siap == '1'
@@ -82,7 +81,7 @@ jobs:
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
         run: |
           node scripts/rahasia-deploy.mjs "$RUNNER_TEMP/rahasia.json"
-          pnpm exec wrangler deploy --secrets-file "$RUNNER_TEMP/rahasia.json"
+          bunx wrangler deploy --secrets-file "$RUNNER_TEMP/rahasia.json"
           rm -f "$RUNNER_TEMP/rahasia.json"
 
       - name: Admin pertama

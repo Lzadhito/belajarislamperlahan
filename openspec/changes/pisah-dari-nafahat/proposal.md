@@ -11,6 +11,7 @@ Kelas matn selama ini berada di dalam Nafahat bersama Mufradat, Sirah, dan Tilaw
 - Tab bawah dihapus: hanya ada satu fitur utama, jadi layar utama menjadi satu-satunya pintu.
 - Nama, ikon, dan kunci penyimpanan perangkat berganti dari Nafahat ke BIP.
 - Lima belas migrasi menjadi satu migrasi awal yang hanya berisi tabel akun dan kelas.
+- Bun menggantikan pnpm untuk memasang paket dan menjalankan skrip.
 - Pemasangan hanya manual dan jadwal mati selama masa uji.
 
 ## Capabilities
