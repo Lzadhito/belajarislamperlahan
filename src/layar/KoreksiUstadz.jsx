@@ -61,7 +61,7 @@ export default function KoreksiUstadz(props) {
         </>
       )}</Show>
 
-      <div class="fixed inset-x-0 bottom-0 z-10 pb-[max(.5rem,env(safe-area-inset-bottom))] max-h-[45vh] overflow-y-auto border-t border-base-300 bg-base-100 p-2">
+      <div class="fixed inset-x-0 bottom-0 z-10 pb-[max(.5rem,env(safe-area-inset-bottom))] max-h-[45vh] overflow-y-auto rounded-t-[1.75rem] bg-base-200 px-4 pt-4">
         <div class="mx-auto max-w-xl space-y-2">
           <Show when={kartuAktif()} fallback={
             <details>

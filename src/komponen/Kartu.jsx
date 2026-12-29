@@ -31,7 +31,7 @@ export default function Kartu(props) {
         <Show when={k().kategori}><span class="badge badge-sm">{KATEGORI_LABEL[k().kategori]}</span></Show>
       </div>
       <Show when={k().bentuk_status === 'lengkap'} fallback={
-        <div class="rounded-box bg-warning/20 p-2 text-sm">
+        <div class="rounded-box bg-ubin-kuning p-3 text-sm">
           <b class="arab block text-center">{k().konteks.idx.map((i) => k().konteks.gundul[i]).join(' ')}</b>
           <Show when={k().bentuk_status === 'menunggu'} fallback={<p>{t('Bentuk benar belum ada. Dengarkan penjelasan ustadz, lalu susun bentuk yang benar.')}</p>}>
             <p>{t('Usulanmu menunggu persetujuan ustadz. Kartu ini masuk latihan setelah disetujui.')}</p>
@@ -42,7 +42,7 @@ export default function Kartu(props) {
         <p class="arab text-center font-bold" lang="ar">{bentukGabung()}</p>
       </Show>
       <p class="arab text-center text-[0.8em]" lang="ar">
-        <For each={k().konteks.gundul}>{(g, i) => <span class={k().konteks.idx.includes(i()) ? 'font-bold text-primary' : 'opacity-80'}>{k().konteks.harakat[i()] ?? g}{' '}</span>}</For>
+        <For each={k().konteks.gundul}>{(g, i) => <span class={k().konteks.idx.includes(i()) ? 'font-bold text-sorot' : 'opacity-80'}>{k().konteks.harakat[i()] ?? g}{' '}</span>}</For>
       </p>
       <div class="flex flex-wrap gap-2">
         <Show when={k().bacaan_ada && props.rekamanId}><button class={`btn btn-sm ${main() === 'bacaan' ? 'btn-active' : ''}`} onClick={() => putar('bacaan', () => mainkanPotongan(props.rekamanId, k().rekaman_bagian ?? props.bagian ?? [], k().waktu_ms, 12000))}>{t('▶ Bacaanmu')}</button></Show>

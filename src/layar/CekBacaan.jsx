@@ -45,8 +45,8 @@ export default function CekBacaan(props) {
             <For each={butir()}>{(b) => <Butir butir={b} lapis="berharakat" kelas={kelas} onKata={c().terkunci ? undefined : ketuk} />}</For>
           </div>
           <Show when={!c().terkunci}>
-            <div class="fixed inset-x-0 bottom-0 z-10 border-t border-base-300 bg-base-100 p-2 pb-[max(.5rem,env(safe-area-inset-bottom))]">
-              <button class="btn btn-primary mx-auto flex w-full max-w-xl" onClick={selesai} data-uji="selesai-cek">{c().meleset.length ? t('Selesai · {n} kata meleset', { n: c().meleset.length }) : t('Selesai · tidak ada yang meleset')}</button>
+            <div class="fixed inset-x-0 bottom-0 z-10 bg-base-100 px-4 pt-3 pb-[max(.5rem,env(safe-area-inset-bottom))]">
+              <button class="btn btn-primary btn-lg mx-auto flex w-full max-w-xl" onClick={selesai} data-uji="selesai-cek">{c().meleset.length ? t('Selesai · {n} kata meleset', { n: c().meleset.length }) : t('Selesai · tidak ada yang meleset')}</button>
             </div>
           </Show>
         </>

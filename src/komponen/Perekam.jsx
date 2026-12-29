@@ -5,6 +5,7 @@ import { unggahRekaman } from '../lib/rekam/antrean.js'
 import { dukungan, SesiRekam } from '../lib/rekam/sesi.js'
 import { daftarMeta, hapusSegmen, isiBagian, simpanMeta } from '../lib/rekam/simpan.js'
 import { lokal, t } from '../bahasa/index.js'
+import Ikon from './Ikon.jsx'
 
 /** Cara rekam bawaan. Keputusan akhir menunggu hasil uji HP asli fase 0. */
 export const CARA_BAWAAN = 'B'
@@ -78,21 +79,23 @@ export default function Perekam(props) {
       <Show when={!dk.mikrofon}><div role="alert" class="alert alert-warning text-sm">{t('Browser ini tidak bisa merekam. Bila dibuka dari WhatsApp, ketuk menu ⋮ atau ikon kompas lalu pilih "Buka di Chrome/Safari".')}</div></Show>
 
       <Show when={keadaan() === 'siaga' || keadaan() === 'menyiapkan'}>
-        <button class="btn btn-primary btn-lg w-full" disabled={!dk.mikrofon || keadaan() === 'menyiapkan'} onClick={mulai} data-uji="mulai-rekam">● {t(props.ringkas ? 'Rekam' : 'Mulai merekam')}</button>
+        <button class="btn btn-primary btn-lg w-full" disabled={!dk.mikrofon || keadaan() === 'menyiapkan'} onClick={mulai} data-uji="mulai-rekam"><Ikon nama="mik" /> {t(props.ringkas ? 'Rekam' : 'Mulai merekam')}</button>
       </Show>
 
       <Show when={['merekam', 'dijeda', 'menutup'].includes(keadaan())}>
-        <div class="flex items-center gap-3">
+        <div class={props.ringkas ? 'space-y-2' : 'grid grid-cols-[1fr_auto_1fr] items-center gap-3 py-2'}>
+        <div class={props.ringkas ? 'flex items-center gap-3' : 'flex flex-col items-start gap-1.5'}>
           <span class={`badge ${keadaan() === 'merekam' ? 'badge-error' : 'badge-ghost'}`}>{t(keadaan() === 'merekam' ? '● Merekam' : keadaan() === 'dijeda' ? 'Dijeda' : 'Sebentar…')}</span>
-          <span class="font-mono text-2xl" data-uji="durasi">{(detik(), jam(s().durasiMs))}</span>
+          <span class={props.ringkas ? 'text-2xl font-bold tabular-nums' : 'text-3xl font-extrabold leading-none tabular-nums'} data-uji="durasi">{(detik(), jam(s().durasiMs))}</span>
         </div>
-        <Show when={s().pesanLayar}><p class="text-warning text-xs">{s().pesanLayar}</p></Show>
-        <div class="flex gap-2">
-          <Show when={keadaan() === 'merekam'} fallback={<button class="btn" disabled={keadaan() !== 'dijeda'} onClick={() => sesi.lanjut()}>{t('▶ Lanjut')}</button>}>
-            <button class="btn" onClick={() => sesi.jeda()}>{t('❚❚ Jeda')}</button>
+        <div class={props.ringkas ? 'flex gap-2' : 'contents'}>
+          <Show when={keadaan() === 'merekam'} fallback={<button class={props.ringkas ? 'btn' : 'tombol-rekam'} aria-label={t('Lanjut')} disabled={keadaan() !== 'dijeda'} onClick={() => sesi.lanjut()}>{props.ringkas ? t('▶ Lanjut') : <Ikon nama="mik" kelas="size-9" />}</button>}>
+            <button class={props.ringkas ? 'btn' : 'tombol-rekam'} aria-label={t('Jeda')} onClick={() => sesi.jeda()}>{props.ringkas ? t('❚❚ Jeda') : <Ikon nama="jeda" kelas="size-9" tebal={3} />}</button>
           </Show>
-          <button class="btn btn-primary" disabled={!['merekam', 'dijeda'].includes(keadaan())} onClick={selesai} data-uji="selesai-rekam">{t('■ Selesai')}</button>
+          <button class="btn btn-primary justify-self-end" disabled={!['merekam', 'dijeda'].includes(keadaan())} onClick={selesai} data-uji="selesai-rekam">{t('■ Selesai')}</button>
         </div>
+        </div>
+        <Show when={s().pesanLayar}><p class="text-center text-xs">{s().pesanLayar}</p></Show>
       </Show>
 
       <Show when={keadaan() === 'terhenti'}>
@@ -120,7 +123,7 @@ export default function Perekam(props) {
       <Show when={pesanKirim()}>{(p) => <div role="alert" class={`alert ${p().jenis === 'sukses' ? 'alert-success' : 'alert-error'} text-sm`} data-uji="pesan-kirim">{p().teks}</div>}</Show>
 
       <Show when={tertunda().filter((m) => m.id !== s().meta?.id).length}>
-        <div class="rounded-box bg-base-200 p-2 text-sm">
+        <div class="rounded-box bg-base-200 p-4 text-sm">
           <p class="font-semibold">{t('Belum terkirim (tersimpan di HP)')}</p>
           <For each={tertunda().filter((m) => m.id !== s().meta?.id)}>{(m) => (
             <div class="flex items-center justify-between gap-2 py-1">

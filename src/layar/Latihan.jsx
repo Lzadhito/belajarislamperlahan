@@ -43,38 +43,39 @@ export default function Latihan() {
       <Show when={galat()}><div role="alert" class="alert alert-error text-sm">{galat()}</div></Show>
       <Show when={kartu()} fallback={<span class="loading loading-dots" />}>{(daftar) => (
         <Show when={k()} fallback={
-          <div class="card bg-base-200"><div class="card-body gap-2 p-4">
-            <h3 class="font-bold">{daftar().length ? t('Latihan selesai. Barakallahu fiik.') : t('Belum ada kartu untuk dilatih hari ini.')}</h3>
+          <div class="card bg-white"><div class="card-body gap-3 p-6">
+            <h3 class="text-2xl">{daftar().length ? t('Latihan selesai. Barakallahu fiik.') : t('Belum ada kartu untuk dilatih hari ini.')}</h3>
             <p class="text-sm">{bebas() ? t('Ulangan bebas tidak mengubah jadwalmu.') : t('Jadwal ulang sudah diatur sesuai jawabanmu.')}</p>
             <div class="flex gap-2"><button class="btn btn-sm" onClick={() => muat('bebas')}>{t('Ulangan bebas')}</button><button class="btn btn-sm btn-ghost" onClick={() => pergi('/')}>{t('Selesai')}</button></div>
           </div></div>
         }>
-          <div class="space-y-2">
-            <progress class="progress progress-primary w-full" value={no()} max={daftar().length} />
-            <p class="text-xs opacity-70">{t('Kartu {no} dari {total}', { no: no() + 1, total: daftar().length })}{bebas() ? t(' · ulangan bebas') : ''}</p>
-            <div class="card bg-base-100"><div class="card-body gap-2 p-3">
+          <div class="space-y-4 pb-28">
+            <div class="flex gap-1" role="progressbar" aria-valuemin="0" aria-valuemax={daftar().length} aria-valuenow={no()} aria-label={t('Latihan harian')}>
+              <For each={daftar()}>{(_, i) => <span class={`h-2 min-w-0 flex-1 rounded-full ${i() <= no() ? 'bg-primary' : 'bg-white'}`} />}</For>
+            </div>
+            <p class="text-sm">{t('Kartu {no} dari {total}', { no: no() + 1, total: daftar().length })}{bebas() ? t(' · ulangan bebas') : ''}</p>
+            <div class="card bg-white"><div class="card-body gap-4 p-5">
               <p class="arab text-center text-[0.9em]" lang="ar">
-                <For each={k().konteks.gundul}>{(g, i) => <span class={k().konteks.idx.includes(i()) ? 'font-bold text-primary underline' : 'opacity-80'}>{g}{' '}</span>}</For>
+                <For each={k().konteks.gundul}>{(g, i) => <span class={k().konteks.idx.includes(i()) ? 'text-sorot underline decoration-2 underline-offset-[.45em]' : 'opacity-75'}>{g}{' '}</span>}</For>
               </p>
-              <Show when={!buka()} fallback={
-                <div class="space-y-2">
-                  <p class="arab text-center font-bold" lang="ar">{k().bentuk.map((b) => b ?? '…').join(' ')}</p>
-                  <div class="flex flex-wrap gap-2 text-xs">
-                    <Show when={k().kategori}><span class="badge badge-sm">{KATEGORI_LABEL[k().kategori]}</span></Show>
-                    <Show when={k().rujukan}><span>{t('Rujukan: {rujukan}', { rujukan: k().rujukan })}</span></Show>
-                  </div>
-                  <Show when={k().teks}><p class="text-sm">{k().teks}</p></Show>
-                  <Show when={k().suara_id}><button class={`btn btn-sm ${main() ? 'btn-active' : ''}`} onClick={putar}>{t('▶ Penjelasan ustadz')}</button></Show>
-                  <div class="grid grid-cols-2 gap-2 pt-1">
-                    <button class="btn btn-success" onClick={() => jawab('ingat')}>{t('Ingat')}</button>
-                    <button class="btn btn-warning" onClick={() => jawab('lupa')}>{t('Lupa')}</button>
-                  </div>
+              <Show when={buka()} fallback={<p class="text-center">{t('Bacakan bentuk yang benar untuk kata bergaris, lalu buka jawaban.')}</p>}>
+                <p class="arab rounded-box bg-secondary px-3 py-1 text-center !leading-[2]" style={{ 'font-size': 'calc(var(--ukuran-arab) * 1.75)' }} lang="ar">{k().bentuk.map((b) => b ?? '…').join(' ')}</p>
+                <div class="flex flex-wrap items-center justify-center gap-2 text-sm">
+                  <Show when={k().kategori}><span class="badge">{KATEGORI_LABEL[k().kategori]}</span></Show>
+                  <Show when={k().rujukan}><span>{t('Rujukan: {rujukan}', { rujukan: k().rujukan })}</span></Show>
                 </div>
-              }>
-                <p class="text-center text-sm">{t('Bacakan bentuk yang benar untuk kata bergaris, lalu buka jawaban.')}</p>
-                <button class="btn btn-primary" onClick={() => setBuka(true)}>{t('Buka jawaban')}</button>
+                <Show when={k().teks}><p class="text-center">{k().teks}</p></Show>
+                <Show when={k().suara_id}><button class={`btn self-center ${main() ? 'btn-active' : ''}`} onClick={putar}>{t('▶ Penjelasan ustadz')}</button></Show>
               </Show>
             </div></div>
+            <div class="fixed inset-x-0 bottom-0 z-10 mx-auto max-w-xl px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+              <Show when={buka()} fallback={<button class="btn btn-primary btn-lg w-full" onClick={() => setBuka(true)}>{t('Buka jawaban')}</button>}>
+                <div class="grid grid-cols-2 gap-3">
+                  <button class="btn btn-lg bg-white" onClick={() => jawab('lupa')}>{t('Lupa')}</button>
+                  <button class="btn btn-primary btn-lg" onClick={() => jawab('ingat')}>{t('Ingat')}</button>
+                </div>
+              </Show>
+            </div>
           </div>
         </Show>
       )}</Show>

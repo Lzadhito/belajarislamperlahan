@@ -1,6 +1,7 @@
 import { createSignal, onSettled, Show } from 'solid-js'
 import { bahasa, t } from '../bahasa/index.js'
 import PilihBahasa from '../komponen/PilihBahasa.jsx'
+import { Fajar } from '../komponen/Gambar.jsx'
 import { baruKeluar, masukGoogle } from '../api.js'
 
 const SKRIP_GOOGLE = 'https://accounts.google.com/gsi/client'
@@ -41,19 +42,19 @@ export default function Masuk(props) {
   })
 
   return (
-    <div class="amplop mx-auto flex min-h-dvh max-w-xl flex-col">
-      <div class="tutup-amplop flex min-h-[52dvh] flex-col justify-center gap-2 !rounded-b-[4.5rem] p-8 pb-14 text-center">
-        <img src="/ikon.svg" alt="" class="mx-auto mb-4 size-24" />
-        <h1><img src="/nama.svg" alt="Belajar Islam Perlahan" class="mx-auto mb-3 h-16" /></h1>
-        <p class="text-lg">{t('Masuk dengan akun Google Anda.')}</p>
+    <div class="mx-auto flex min-h-dvh max-w-xl flex-col">
+      <Fajar kelas="h-[clamp(15rem,48dvh,28rem)]" />
+      <div class="space-y-3 px-6 pt-2">
+        <h1 class="nama-bip text-[2.5rem]">Belajar Islam Perlahan</h1>
+        <p class="opacity-80">{t('Masuk dengan akun Google Anda.')}</p>
       </div>
-      <div class="mx-auto flex w-full max-w-md flex-1 flex-col justify-center gap-6 p-6 pt-20">
+      <div class="mx-auto flex w-full max-w-md flex-1 flex-col gap-5 p-6">
       <Show when={galat() ?? props.galat}><div role="alert" class="alert alert-warning text-sm">{galat() ?? props.galat}</div></Show>
       <Show when={!tidakSiap()} fallback={<p class="alert text-sm">{t('Masuk dengan Google belum disiapkan.')}</p>}>
         <div ref={wadah} class="flex min-h-11 w-full justify-center" data-uji="tombol-google" />
         <Show when={sibuk()}><p class="text-center text-sm opacity-70">{t('Memeriksa…')}</p></Show>
       </Show>
-      <p class="text-center text-sm">{t('Belum punya akun? Cukup masuk dengan Google; Anda otomatis terdaftar sebagai murid.')}</p>
+      <p class="text-sm opacity-80">{t('Belum punya akun? Cukup masuk dengan Google; Anda otomatis terdaftar sebagai murid.')}</p>
       <PilihBahasa />
       </div>
     </div>

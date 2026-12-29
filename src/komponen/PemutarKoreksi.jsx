@@ -45,7 +45,7 @@ export default function PemutarKoreksi(props) {
   }
   const toggle = () => { const el = elAktif(); if (!el) return; if (main()) { el.pause(); setMain(false) } else { el.playbackRate = laju(); el.play(); setMain(true) } }
   return (
-    <div class="di-bawah-kepala sticky z-20 space-y-1 rounded-box border border-base-300 bg-base-100 p-2 shadow">
+    <div class="di-bawah-kepala sticky z-20 space-y-1 rounded-box bg-ubin-kuning p-3">
       <Show when={galat()}><p class="text-error text-sm">{galat()}</p></Show>
       <For each={urls()}>{(u, i) => (
         <audio preload="auto" src={u} class="hidden" ref={(el) => { els[i()] = el }}
@@ -53,13 +53,13 @@ export default function PemutarKoreksi(props) {
       )}</For>
       <div class="flex flex-wrap items-center gap-2">
         <button class="btn btn-circle btn-primary" disabled={!urls().length} onClick={toggle} aria-label={main() ? t('Jeda') : t('Putar')}>{main() ? '❚❚' : '▶'}</button>
-        <button class="btn btn-sm" disabled={!urls().length} onClick={() => cari(waktuMs() - 5000)}>{t('↺ 5 dtk')}</button>
-        <select class="select select-sm" value={laju()} onChange={(e) => { const v = Number(e.currentTarget.value); setLaju(v); els.forEach((el) => { if (el) el.playbackRate = v }) }}>
+        <button class="btn btn-sm bg-white" disabled={!urls().length} onClick={() => cari(waktuMs() - 5000)}>{t('↺ 5 dtk')}</button>
+        <select class="select select-sm w-22" value={laju()} onChange={(e) => { const v = Number(e.currentTarget.value); setLaju(v); els.forEach((el) => { if (el) el.playbackRate = v }) }}>
           <For each={[0.75, 1, 1.25, 1.5]}>{(v) => <option value={v}>{v}x</option>}</For>
         </select>
-        <span class="ms-auto whitespace-nowrap font-mono text-sm" dir="ltr">{jam(posisi())} / {jam(total())}</span>
+        <span class="ms-auto whitespace-nowrap text-sm font-semibold tabular-nums" dir="ltr">{jam(posisi())} / {jam(total())}</span>
       </div>
-      <input type="range" class="range range-xs" min="0" max={total()} value={Math.min(posisi(), total())} onInput={(e) => cari(Number(e.currentTarget.value))} />
+      <input type="range" class="range range-xs w-full" min="0" max={total()} value={Math.min(posisi(), total())} onInput={(e) => cari(Number(e.currentTarget.value))} />
     </div>
   )
 }
