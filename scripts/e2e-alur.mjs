@@ -117,7 +117,8 @@ try {
   {
     const { ctx, p } = await halaman('ustadz', '/ustadz/penugasan')
     await p.getByText('Dito').first().waitFor()
-    const sel = p.locator('select').nth(1)
+    // Pilih lewat kartu Dito, bukan nomor urut: pilihan "Semua peserta ke" baru muncul sesudah daftar halaman termuat.
+    const sel = p.locator('.card', { hasText: 'Dito' }).locator('select')
     await sel.selectOption({ index: 1 })
     await klik(p, 'Simpan penugasan').click()
     await p.getByText(/Tersimpan/).waitFor()
