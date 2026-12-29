@@ -10,7 +10,7 @@ Radhiyya meminta tampilan baru (29 Des 2026) yang membantu belajar, sesederhana 
 - Layar utama: satu tindakan terpenting di bawah gambar, tindakan lain dan pintu bagian sebagai ubin.
 - Setor: panel rekam satu baris berbentuk bukit, supaya teks halaman tetap terlihat saat dibaca.
 - Latihan: latar biru, jawaban besar, tombol nilai di jangkauan ibu jari.
-- Ikon dan nama aplikasi mengikuti tema (menunggu persetujuan Radhiyya).
+- Ikon dan nama aplikasi mengikuti tema.
 
 ## Capabilities
 

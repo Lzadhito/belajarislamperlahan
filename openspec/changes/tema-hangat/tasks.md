@@ -5,4 +5,4 @@
 - [x] 1.3 Setor dan perekam, Latihan
 - [x] 1.4 Layar ustadz, admin, dan akun
 - [x] 1.5 Ikon baru
-- [ ] 1.6 Persetujuan Radhiyya atas ikon
+- [x] 1.6 Persetujuan Radhiyya atas ikon
